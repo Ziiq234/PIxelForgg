@@ -61,6 +61,7 @@ const basketCount = document.querySelector("#basket-count");     // the number o
 const basketTotal = document.querySelector("#basket-total");
 const basketFeedback = document.querySelector("#basket-feedback");
 const clearBasketButton = document.querySelector("#clear-basket");
+const checkoutLink = document.querySelector("#checkout-link");  // NEW (checkout): the Checkout button
 
 // NEW (basket): SELECT the elements that open and close the panel.
 const basketToggle = document.querySelector("#basket-toggle"); // the Basket tab
@@ -102,6 +103,7 @@ function renderBasket() {
   basketTotal.textContent = formatPrice(calculateBasketTotal());
   basketEmpty.hidden = basket.length > 0;                 // hide "empty" message when there are items
   clearBasketButton.disabled = basket.length === 0;       // can't clear an empty basket
+  checkoutLink.hidden = basket.length === 0;              // NEW (checkout): no checkout with an empty basket
 }
 
 // NEW (basket): Adds one item to the array, then redraws.

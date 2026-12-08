@@ -664,3 +664,21 @@ textarea {
   font-size: 0.85rem;
   color: var(--muted);
 }
+
+/* =====================================================================
+   NEW (checkout): Rules added for the Checkout button.
+   ===================================================================== */
+
+/* NEW (checkout): .button sets display: inline-block, which would override the
+   hidden attribute (the same problem as .card[hidden]). This puts hidden back. */
+.button[hidden] {
+  display: none;
+}
+
+/* NEW (checkout): Full-width Checkout button, only while it's showing.
+   :not([hidden]) means "only when it doesn't have the hidden attribute". */
+#checkout-link:not([hidden]) {
+  display: block;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
