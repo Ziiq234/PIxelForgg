@@ -8,6 +8,7 @@
     content="Discover story-driven adventures and high-speed worlds in the PixelForge games catalogue.">
   <title>PixelForge | Games</title>
   <link rel="stylesheet" href="styles.css">
+  <!-- defer makes the script wait until the HTML has loaded, so querySelector can find every element. -->
   <script src="script.js" defer></script>
 </head>
 
@@ -24,6 +25,18 @@
           <li><a href="games.html" aria-current="page">Games</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contact.html">Contact</a></li>
+
+          <!-- NEW (basket): Basket tab in the navigation bar.
+               - It is a <button>, not a link, because it opens a panel instead of going to a new page.
+               - aria-controls tells screen readers which element this button controls (the basket panel).
+               - aria-expanded says whether the panel is open. JavaScript switches it between "true" and "false".
+               - The <span id="basket-count"> holds the item count. renderBasket() in script.js updates it. -->
+          <li>
+            <button class="basket-tab" id="basket-toggle" type="button" aria-controls="basket-panel"
+              aria-expanded="false">
+              Basket <span id="basket-count" class="basket-count" aria-label="Items in basket">0</span>
+            </button>
+          </li>
         </ul>
       </nav>
     </div>
@@ -51,6 +64,12 @@
         <button class="tab" type="button" data-filter="fantasy" aria-pressed="false">Fantasy</button>
       </div>
       <p id="filter-feedback" aria-live="polite">Showing 4 games.</p>
+
+      <!-- NEW (basket): Each card now ends with an "Add to basket" button.
+           - class="add-to-basket" lets script.js select every add button at once with querySelectorAll.
+           - data-name and data-price store the item details on the button itself.
+             JavaScript reads them with button.dataset.name and button.dataset.price.
+           - data-price has no £ sign, so Number() can turn it into a number for the total. -->
       <div class="grid four">
         <article class="card" data-category="action">
           <img src="assets/cyber-legends.svg" alt="Neon-lit mountains and an energy blade from Cyber Legends">
@@ -58,6 +77,9 @@
             <h3>Cyber Legends</h3>
             <p class="price">£19.99</p>
             <p>Rise through a neon frontier where rival crews battle for control of the city grid.</p>
+            <!-- NEW (basket): add button for this game -->
+            <button class="button add-to-basket" type="button" data-name="Cyber Legends" data-price="19.99">Add to
+              basket</button>
           </div>
         </article>
         <article class="card" data-category="fantasy">
@@ -66,6 +88,9 @@
             <h3>Dragon Realms</h3>
             <p class="price">£24.99</p>
             <p>Explore a vast fantasy kingdom, master ancient magic and face a growing dragon threat.</p>
+            <!-- NEW (basket): add button for this game -->
+            <button class="button add-to-basket" type="button" data-name="Dragon Realms" data-price="24.99">Add to
+              basket</button>
           </div>
         </article>
         <article class="card" data-category="racing">
@@ -74,6 +99,9 @@
             <h3>Galaxy Racer</h3>
             <p class="price">£14.99</p>
             <p>Take the controls in a fast-paced interstellar championship across distant planets.</p>
+            <!-- NEW (basket): add button for this game -->
+            <button class="button add-to-basket" type="button" data-name="Galaxy Racer" data-price="14.99">Add to
+              basket</button>
           </div>
         </article>
         <article class="card" data-category="adventure">
@@ -82,6 +110,9 @@
             <h3>Shadow Quest</h3>
             <p class="price">£29.99</p>
             <p>Uncover a forgotten kingdom through clever puzzles, hidden paths and stealthy exploration.</p>
+            <!-- NEW (basket): add button for this game -->
+            <button class="button add-to-basket" type="button" data-name="Shadow Quest" data-price="29.99">Add to
+              basket</button>
           </div>
         </article>
       </div>
@@ -97,6 +128,40 @@
       </div>
     </section>
   </main>
+
+  <!-- NEW (basket): Slide-out basket panel.
+       - It sits outside <main> because it is not part of the page content. It slides in over the top.
+       - CSS starts it off-screen (transform: translateX(100%)). When script.js adds the "open" class, it slides in.
+       - aria-labelledby links the panel to its heading so screen readers announce "Your basket".
+       - The array in script.js is the real data. The list, count, total, empty message and
+         Clear button below are all just views of that array. -->
+  <aside id="basket-panel" class="basket-panel" aria-labelledby="basket-heading">
+    <div class="basket-header">
+      <h2 id="basket-heading">Your basket</h2>
+      <!-- NEW (basket): Close button. &times; draws an "×". aria-label gives it a readable name. -->
+      <button id="basket-close" class="basket-close" type="button" aria-label="Close basket">&times;</button>
+    </div>
+
+    <!-- NEW (basket): Shown only when the array is empty. JavaScript sets basketEmpty.hidden. -->
+    <p id="basket-empty">Your basket is empty.</p>
+
+    <!-- NEW (basket): Starts empty. renderBasket() creates one <li> per item in the array. -->
+    <ul id="basket-list" class="basket-list"></ul>
+
+    <!-- NEW (basket): Total row. calculateBasketTotal() adds up the prices and formatPrice() adds the £. -->
+    <div class="basket-total">
+      <span>Total</span>
+      <span id="basket-total">£0.00</span>
+    </div>
+
+    <!-- NEW (basket): Starts disabled because the basket starts empty. JavaScript enables it once an item is added. -->
+    <button id="clear-basket" class="button secondary" type="button" disabled>Clear basket</button>
+
+    <!-- NEW (basket): aria-live="polite" makes screen readers announce messages such as "Galaxy Racer added to your basket." -->
+    <p id="basket-feedback" class="basket-feedback" aria-live="polite"></p>
+
+    <p class="basket-note">Practice only. Nothing is stored, ordered or purchased.</p>
+  </aside>
 
   <footer class="site-footer">
     <div class="footer-inner">
